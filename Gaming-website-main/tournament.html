@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamics - Esports Tournament Arena (BGMI, CODM, Valorant, COD PC)</title>
+
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/features.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Modern Tournament Arena Extensions (Uses existing style-guide tokens) */
+    .tourney-hero {
+      padding: 170px 0 80px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--white_15);
+    }
+
+    .tourney-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 35px 0 45px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--raisin-black-2);
+      border: 1px solid var(--white_15);
+      color: var(--light-gray-1);
+      font-family: var(--ff-oxanium);
+      font-size: 1.4rem;
+      font-weight: var(--fw-700);
+      text-transform: uppercase;
+      padding: 11px 24px;
+      transition: var(--transition);
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background-color: var(--marigold);
+      color: var(--xiketic);
+      border-color: var(--marigold);
+    }
+
+    .modern-tourney-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .modern-tourney-card {
+      background-color: var(--raisin-black-2);
+      border: 1px solid var(--white_15);
+      box-shadow: var(--shadow-2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .modern-tourney-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--marigold);
+    }
+
+    .tourney-banner-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .tourney-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .modern-tourney-card:hover .tourney-banner-wrap img {
+      transform: scale(1.06);
+    }
+
+    .platform-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--xiketic_90);
+      border: 1px solid var(--marigold);
+      color: var(--marigold);
+      font-family: var(--ff-oxanium);
+      font-size: 1.2rem;
+      font-weight: var(--fw-700);
+      text-transform: uppercase;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .prize-tag {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background-color: var(--marigold);
+      color: var(--xiketic);
+      font-family: var(--ff-oxanium);
+      font-size: 1.3rem;
+      font-weight: var(--fw-800);
+      padding: 5px 12px;
+    }
+
+    .tourney-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tourney-game-title {
+      font-family: var(--ff-oxanium);
+      font-size: 2.1rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .tourney-game-title .span {
+      color: var(--marigold);
+      display: inline;
+    }
+
+    .tourney-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      color: var(--roman-silver);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--white_10);
+    }
+
+    .slot-tracker {
+      margin-bottom: 18px;
+    }
+
+    .slot-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      color: var(--light-gray-1);
+      margin-bottom: 6px;
+    }
+
+    .slot-bar-bg {
+      width: 100%;
+      height: 7px;
+      background-color: var(--eerie-black-1);
+      overflow: hidden;
+    }
+
+    .slot-bar-fill {
+      height: 100%;
+      background-color: var(--marigold);
+    }
+
+    .tourney-footer-actions {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .entry-fee-label {
+      font-family: var(--ff-oxanium);
+      font-size: 1.4rem;
+      color: var(--white);
+    }
+
+    .entry-fee-label span {
+      color: var(--marigold);
+      font-weight: var(--fw-700);
+      display: inline;
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- #HEADER -->
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="countdown-text">
+          Season 4 Esports Qualifiers ! Registration Open <span class="span skewBg">BGMI • VALO • COD</span>
+        </div>
+        <div class="social-wrapper">
+          <p class="social-title">Follow us on :</p>
+          <ul class="social-list">
+            <li><a href="#" class="social-link"><ion-icon name="logo-facebook"></ion-icon></a></li>
+            <li><a href="#" class="social-link"><ion-icon name="logo-twitter"></ion-icon></a></li>
+            <li><a href="#" class="social-link"><ion-icon name="logo-pinterest"></ion-icon></a></li>
+            <li><a href="#" class="social-link"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-bottom skewBg" data-header>
+      <div class="container">
+        <a href="./index.html" class="logo">Gamics</a>
+
+        <nav class="navbar" data-navbar>
+          <ul class="navbar-list">
+            <li class="navbar-item"><a href="./index.html#home" class="navbar-link skewBg" data-nav-link>Home</a></li>
+            <li class="navbar-item"><a href="./tournament.html" class="navbar-link skewBg" data-nav-link>Tournaments</a></li>
+            <li class="navbar-item"><a href="./index.html#live" class="navbar-link skewBg" data-nav-link>Live</a></li>
+            <li class="navbar-item"><a href="./index.html#shop" class="navbar-link skewBg" data-nav-link>Shop</a></li>
+            <li class="navbar-item"><a href="./index.html#blog" class="navbar-link skewBg" data-nav-link>Blog</a></li>
+            <li class="navbar-item"><a href="./dashboard.html" class="navbar-link skewBg" data-nav-link>Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <div id="auth-controls" class="auth-controls"></div>
+          <a href="./cart.html" class="cart-btn" aria-label="cart">
+            <ion-icon name="cart"></ion-icon>
+            <span class="cart-badge" id="cart-badge">0</span>
+          </a>
+          <button class="nav-toggle-btn" aria-label="toggle menu" data-nav-toggler>
+            <ion-icon name="menu-outline" class="menu"></ion-icon>
+            <ion-icon name="close-outline" class="close"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+
+      <!-- TOURNAMENT ARENA HERO -->
+      <section class="tourney-hero" style="background-image: url('./assets/images/hero-bg.jpg');">
+        <div class="container" style="text-align: center;">
+          <p class="section-subtitle">Official Competitive Lobbies</p>
+          <h1 class="h1 hero-title" style="font-size: clamp(3.4rem, 5vw, 5.6rem); margin-bottom: 14px;">
+            Esports <span class="span">Tournament</span> Arena
+          </h1>
+          <p class="section-text" style="max-width: 680px; margin: 0 auto;">
+            Compete in daily Mobile & PC championships. Register your squad for <strong>BGMI</strong>, <strong>COD Mobile</strong>, <strong>Valorant</strong>, and <strong>Call of Duty PC</strong> lobbies.
+          </p>
+
+          <!-- Platform Filter Pills -->
+          <div class="tourney-filter-bar">
+            <button type="button" class="filter-pill skewBg active" data-filter="all">
+              <ion-icon name="grid-outline"></ion-icon> All Games (6)
+            </button>
+            <button type="button" class="filter-pill skewBg" data-filter="mobile">
+              <ion-icon name="phone-portrait-outline"></ion-icon> Mobile Esports
+            </button>
+            <button type="button" class="filter-pill skewBg" data-filter="pc">
+              <ion-icon name="desktop-outline"></ion-icon> PC Esports
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOURNAMENT CARDS GRID -->
+      <section class="section latest-game" style="padding-top: 70px;">
+        <div class="container">
+
+          <div class="modern-tourney-grid" id="modern-tourney-grid">
+
+            <!-- 1. BGMI Pro Series -->
+            <div class="modern-tourney-card" data-platform="mobile">
+              <div class="tourney-banner-wrap">
+                <img src="./assets/images/latest-game-1.jpg" alt="BGMI Battlegrounds Series">
+                <span class="platform-tag"><ion-icon name="phone-portrait-outline"></ion-icon> Mobile • Squad (4v4)</span>
+                <span class="prize-tag">Prize: ₹25,000</span>
+              </div>
+              <div class="tourney-body">
+                <h3 class="tourney-game-title">BGMI <span class="span">Pro Series</span></h3>
+                <div class="tourney-meta-row">
+                  <span><ion-icon name="map-outline"></ion-icon> Erangel + Miramar</span>
+                  <span><ion-icon name="time-outline"></ion-icon> Today, 08:00 PM</span>
+                </div>
+                <div class="slot-tracker">
+                  <div class="slot-labels"><span>Registered Squads</span><span>21 / 25 Teams</span></div>
+                  <div class="slot-bar-bg"><div class="slot-bar-fill" style="width: 84%;"></div></div>
+                </div>
+                <div class="tourney-footer-actions">
+                  <div class="entry-fee-label">Entry: <span>Free</span></div>
+                  <button type="button" class="btn skewBg open-squad-reg-btn"
+                    data-game="BGMI Pro Series (Mobile)" data-fee="0" data-mode="4-Player Squad">
+                    Register Squad
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Valorant Champions Cup (PC) -->
+            <div class="modern-tourney-card" data-platform="pc">
+              <div class="tourney-banner-wrap">
+                <img src="./assets/images/latest-game-3.jpg" alt="Valorant Champions Cup">
+                <span class="platform-tag"><ion-icon name="desktop-outline"></ion-icon> PC • 5v5 Tactical</span>
+                <span class="prize-tag">Prize: ₹50,000</span>
+              </div>
+              <div class="tourney-body">
+                <h3 class="tourney-game-title">Valorant <span class="span">Champions Cup</span></h3>
+                <div class="tourney-meta-row">
+                  <span><ion-icon name="map-outline"></ion-icon> Ascent / Haven (BO3)</span>
+                  <span><ion-icon name="time-outline"></ion-icon> Tomorrow, 06:30 PM</span>
+                </div>
+                <div class="slot-tracker">
+                  <div class="slot-labels"><span>Registered Rosters</span><span>14 / 16 Teams</span></div>
+                  <div class="slot-bar-bg"><div class="slot-bar-fill" style="width: 87%;"></div></div>
+                </div>
+                <div class="tourney-footer-actions">
+                  <div class="entry-fee-label">Entry: <span>₹199.00</span></div>
+                  <button type="button" class="btn skewBg open-squad-reg-btn"
+                    data-game="Valorant Champions Cup (PC)" data-fee="199"
+                    data-img="./assets/images/latest-game-3.jpg" data-mode="5-Player Roster">
+                    Register Team
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. CODM Battle Royale & SnD (Mobile) -->
+            <div class="modern-tourney-card" data-platform="mobile">
+              <div class="tourney-banner-wrap">
+                <img src="./assets/images/latest-game-2.jpg" alt="COD Mobile Warfare">
+                <span class="platform-tag"><ion-icon name="phone-portrait-outline"></ion-icon> Mobile • 5v5 MP / BR</span>
+                <span class="prize-tag">Prize: ₹15,000</span>
+              </div>
+              <div class="tourney-body">
+                <h3 class="tourney-game-title">CODM <span class="span">Tactical Clash</span></h3>
+                <div class="tourney-meta-row">
+                  <span><ion-icon name="map-outline"></ion-icon> Search & Destroy</span>
+                  <span><ion-icon name="time-outline"></ion-icon> Sat, 09:00 PM</span>
+                </div>
+                <div class="slot-tracker">
+                  <div class="slot-labels"><span>Registered Squads</span><span>18 / 32 Teams</span></div>
+                  <div class="slot-bar-bg"><div class="slot-bar-fill" style="width: 56%;"></div></div>
+                </div>
+                <div class="tourney-footer-actions">
+                  <div class="entry-fee-label">Entry: <span>Free</span></div>
+                  <button type="button" class="btn skewBg open-squad-reg-btn"
+                    data-game="CODM Tactical Clash (Mobile)" data-fee="0" data-mode="5-Player Squad">
+                    Register Squad
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Call of Duty PC: Warzone / MW3 -->
+            <div class="modern-tourney-card" data-platform="pc">
+              <div class="tourney-banner-wrap">
+                <img src="./assets/images/featured-game-1.jpg" alt="Call of Duty PC Warzone">
+                <span class="platform-tag"><ion-icon name="desktop-outline"></ion-icon> PC • Trios / Quads</span>
+                <span class="prize-tag">Prize: ₹40,000</span>
+              </div>
+              <div class="tourney-body">
+                <h3 class="tourney-game-title">Call of Duty <span class="span">PC Warzone</span></h3>
+                <div class="tourney-meta-row">
+                  <span><ion-icon name="map-outline"></ion-icon> Urzikstan Custom</span>
+                  <span><ion-icon name="time-outline"></ion-icon> Sun, 07:00 PM</span>
+                </div>
+                <div class="slot-tracker">
+                  <div class="slot-labels"><span>Registered Squads</span><span>28 / 30 Teams</span></div>
+                  <div class="slot-bar-bg"><div class="slot-bar-fill" style="width: 93%;"></div></div>
+                </div>
+                <div class="tourney-footer-actions">
+                  <div class="entry-fee-label">Entry: <span>₹149.00</span></div>
+                  <button type="button" class="btn skewBg open-squad-reg-btn"
+                    data-game="Call of Duty PC Warzone" data-fee="149"
+                    data-img="./assets/images/featured-game-1.jpg" data-mode="4-Player Quads">
+                    Register Squad
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. BGMI Solo Rush Showdown (Mobile) -->
+            <div class="modern-tourney-card" data-platform="mobile">
+              <div class="tourney-banner-wrap">
+                <img src="./assets/images/featured-game-3.jpg" alt="BGMI Solo Rush">
+                <span class="platform-tag"><ion-icon name="phone-portrait-outline"></ion-icon> Mobile • Solo TDM</span>
+                <span class="prize-tag">Prize: ₹5,000</span>
+              </div>
+              <div class="tourney-body">
+                <h3 class="tourney-game-title">BGMI <span class="span">Solo TDM Cup</span></h3>
+                <div class="tourney-meta-row">
+                  <span><ion-icon name="map-outline"></ion-icon> Warehouse M416</span>
+                  <span><ion-icon name="time-outline"></ion-icon> Daily, 05:00 PM</span>
+                </div>
+                <div class="slot-tracker">
+                  <div class="slot-labels"><span>Players Joined</span><span>52 / 64 Players</span></div>
+                  <div class="slot-bar-bg"><div class="slot-bar-fill" style="width: 81%;"></div></div>
+                </div>
+                <div class="tourney-footer-actions">
+                  <div class="entry-fee-label">Entry: <span>₹49.00</span></div>
+                  <button type="button" class="btn skewBg open-squad-reg-btn"
+                    data-game="BGMI Solo TDM Cup" data-fee="49"
+                    data-img="./assets/images/featured-game-3.jpg" data-mode="Solo 1v1">
+                    Join Solo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Valorant Night Spike Rush (PC) -->
+            <div class="modern-tourney-card" data-platform="pc">
+              <div class="tourney-banner-wrap">
+                <img src="./assets/images/featured-game-4.jpg" alt="Valorant Night Spike">
+                <span class="platform-tag"><ion-icon name="desktop-outline"></ion-icon> PC • 5v5 Swiftplay</span>
+                <span class="prize-tag">Prize: ₹10,000</span>
+              </div>
+              <div class="tourney-body">
+                <h3 class="tourney-game-title">Valorant <span class="span">Night Spike</span></h3>
+                <div class="tourney-meta-row">
+                  <span><ion-icon name="map-outline"></ion-icon> Bind / Split</span>
+                  <span><ion-icon name="time-outline"></ion-icon> Fri, 10:00 PM</span>
+                </div>
+                <div class="slot-tracker">
+                  <div class="slot-labels"><span>Registered Rosters</span><span>10 / 16 Teams</span></div>
+                  <div class="slot-bar-bg"><div class="slot-bar-fill" style="width: 62%;"></div></div>
+                </div>
+                <div class="tourney-footer-actions">
+                  <div class="entry-fee-label">Entry: <span>Free</span></div>
+                  <button type="button" class="btn skewBg open-squad-reg-btn"
+                    data-game="Valorant Night Spike (PC)" data-fee="0" data-mode="5-Player Roster">
+                    Register Team
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- SQUAD / PLAYER REGISTRATION MODAL -->
+  <div class="gamics-modal-overlay" id="squad-reg-modal">
+    <div class="gamics-modal">
+      <button class="modal-close-btn" id="close-squad-modal" aria-label="Close modal">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <h3 class="modal-title">Tournament <span class="span">Registration</span></h3>
+      <p id="modal-tourney-subtitle" style="color: var(--marigold); font-size: 1.4rem; margin-bottom: 18px;"></p>
+
+      <form id="modern-squad-form">
+        <div class="form-group">
+          <label for="team-name-input">Team / Squad Name</label>
+          <input type="text" id="team-name-input" required placeholder="e.g. Soul Esports / Sentinels IND">
+        </div>
+        <div class="form-group">
+          <label for="captain-ign-input">Captain In-Game Name & UID / Riot ID</label>
+          <input type="text" id="captain-ign-input" required placeholder="e.g. Mortal#IND or 5123984120">
+        </div>
+        <div class="form-group">
+          <label for="roster-list-input">Roster Player IDs (Comma separated)</label>
+          <input type="text" id="roster-list-input" required placeholder="Player2, Player3, Player4">
+        </div>
+        <div class="form-group">
+          <label for="discord-contact-input">Discord ID / WhatsApp Number (For Room ID & Pass)</label>
+          <input type="text" id="discord-contact-input" required placeholder="e.g. shadow#9912 or +91 9876543210">
+        </div>
+        <button type="submit" class="btn skewBg full-width-btn" id="submit-squad-reg-btn">
+          Confirm Registration
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- #FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">
+          &copy; 2022 Gamics. All Right Reserved by <a href="./index.html" class="copyright-link">Avinash kumar prasad</a>
+        </p>
+        <img src="./assets/images/footer-bottom-img.png" width="340" height="21" loading="lazy" alt="" class="footer-bottom-img">
+      </div>
+    </div>
+  </footer>
+
+  <div id="gamics-toast-container" class="gamics-toast-container"></div>
+
+  <script src="./assets/js/script.js" defer></script>
+  <script src="./assets/js/features.js" defer></script>
+
+  <!-- Page-Specific Tournament Filter & Squad Registration Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Platform Filter Tabs (All / Mobile / PC)
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const tourneyCards = document.querySelectorAll('.modern-tourney-card');
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+
+          const platform = pill.dataset.filter;
+          tourneyCards.forEach(card => {
+            if (platform === 'all' || card.dataset.platform === platform) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 2. Squad Registration Modal Handling
+      const squadModal = document.getElementById('squad-reg-modal');
+      const closeSquadModal = document.getElementById('close-squad-modal');
+      const squadForm = document.getElementById('modern-squad-form');
+      const subtitleEl = document.getElementById('modal-tourney-subtitle');
+      const submitBtn = document.getElementById('submit-squad-reg-btn');
+
+      let activeTournament = null;
+
+      document.querySelectorAll('.open-squad-reg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const currentUser = JSON.parse(localStorage.getItem('gamics_current_user'));
+          if (!currentUser) {
+            alert('Please login first to register your squad!');
+            window.location.href = './login.html';
+            return;
+          }
+
+          activeTournament = {
+            game: btn.dataset.game,
+            fee: parseFloat(btn.dataset.fee),
+            img: btn.dataset.img || './assets/images/latest-game-1.jpg',
+            mode: btn.dataset.mode
+          };
+
+          subtitleEl.textContent = `${activeTournament.game} • ${activeTournament.mode} (${activeTournament.fee === 0 ? 'Free Entry' : '₹' + activeTournament.fee})`;
+          submitBtn.textContent = activeTournament.fee === 0
+            ? 'Confirm Free Registration'
+            : `Add Entry Pass (₹${activeTournament.fee}) to Cart`;
+
+          squadModal.classList.add('active');
+        });
+      });
+
+      closeSquadModal.addEventListener('click', () => squadModal.classList.remove('active'));
+
+      squadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const currentUser = JSON.parse(localStorage.getItem('gamics_current_user'));
+        if (!currentUser || !activeTournament) return;
+
+        const teamName = document.getElementById('team-name-input').value.trim();
+        const captainIgn = document.getElementById('captain-ign-input').value.trim();
+
+        // Save tournament registration to Player Dashboard storage
+        const tournaments = JSON.parse(localStorage.getItem('gamics_tournaments')) || [];
+        tournaments.push({
+          userEmail: currentUser.email,
+          game: `${activeTournament.game} — Team: ${teamName} (${captainIgn})`,
+          date: new Date().toLocaleDateString()
+        });
+        localStorage.setItem('gamics_tournaments', JSON.stringify(tournaments));
+
+        // If paid tournament, also add Entry Pass to Cart
+        if (activeTournament.fee > 0) {
+          const cart = JSON.parse(localStorage.getItem('gamics_cart')) || [];
+          cart.push({
+            id: 'pass-' + Date.now(),
+            name: `${activeTournament.game} Pass (${teamName})`,
+            price: activeTournament.fee,
+            img: activeTournament.img,
+            qty: 1
+          });
+          localStorage.setItem('gamics_cart', JSON.stringify(cart));
+          squadForm.reset();
+          squadModal.classList.remove('active');
+          window.location.href = './cart.html';
+        } else {
+          squadForm.reset();
+          squadModal.classList.remove('active');
+          window.location.href = './dashboard.html';
+        }
+      });
+    });
+  </script>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
